@@ -12,15 +12,15 @@ export default function InputsGroup(props){
       e.target.parentNode.firstChild.focus();
     }
   }
-  const [inputs, setInputs] = useState([<input maxLength={1} onFocus={e => e.target.classList.replace("opacity-50", "opacity-full")}
+  const [inputs, setInputs] = useState([<input key="bit-0" maxLength={1} onFocus={e => e.target.classList.replace("opacity-50", "opacity-full")}
      onBlur={e => e.target.value == "" ? e.target.classList.replace("opacity-full", "opacity-50") : null}
-     onChange={next} className=" opacity-50 h-14 w-14 sm:h-36 sm:w-36 border-none outline-none text-center text-xl transition-background focus:bg-primary"/> ]);
+     onChange={next} className="bit-cell opacity-50"/> ]);
   const [counter, setCounter] = useState(1);
   useEffect(() =>{
     if(counter < props.inputsQuantity-1){
-          setInputs(e => [...e, <input maxLength={1} onFocus={e => e.target.classList.replace("opacity-50", "opacity-full")}
+          setInputs(e => [...e, <input key={`bit-${e.length}`} maxLength={1} onFocus={e => e.target.classList.replace("opacity-50", "opacity-full")}
               onBlur={e => e.target.value == "" ? e.target.classList.replace("opacity-full", "opacity-50") : null}
-              onChange={next} className=" opacity-50 ml-10 h-14 w-14 sm:h-36 sm:w-36 border-none outline-none text-center text-xl transition-background focus:bg-primary"/>])
+              onChange={next} className="bit-cell opacity-50"/>])
           setCounter(counter + 1);
     }else{
       return;
@@ -30,7 +30,7 @@ export default function InputsGroup(props){
   , [counter])
   return(
     <>
-      <div ref={props.refer} > 
+      <div ref={props.refer} className="flex justify-center gap-3 sm:gap-6">
         {inputs}    
       </div>
     </>

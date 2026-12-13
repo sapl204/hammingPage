@@ -3,12 +3,14 @@ import React from "react";
 import {Navbar, NavbarBrand, 
   NavbarContent, NavbarItem,
   NavbarMenu, NavbarMenuItem,
-  NavbarMenuToggle} from "@nextui-org/react";
-import {Link} from "@nextui-org/link";
+  NavbarMenuToggle} from "@heroui/react";
+import {Link} from "@heroui/react";
+import { usePathname } from "next/navigation";
 import {AcmeLogo} from "./AcmeLogo.jsx";
 import { useState } from "react";
 export default function NavigationBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
   const hideAndScrollCodif = () =>{
     setIsMenuOpen(false);
     setTimeout(()=>{
@@ -30,8 +32,11 @@ export default function NavigationBar() {
     },300)
     
   }
+  // Los enlaces apuntan a secciones del inicio, así que no se muestran en la 404.
+  if (pathname !== "/") return null;
+
   return (
-    <Navbar className="fixed bg-transparent backdrop-blur-md "  
+    <Navbar className="fixed border-b border-white/10 bg-black/60 backdrop-blur-md"
             shouldHideOnScroll
             isMenuOpen = {isMenuOpen}
             onMenuOpenChange = {setIsMenuOpen}  >
@@ -61,12 +66,12 @@ export default function NavigationBar() {
           </Link>
         </NavbarItem>
         <NavbarItem isActive>
-          <Link href="#correction" aria-current="page">
+          <Link color="foreground" href="#correction" aria-current="page">
             Correction
           </Link>
         </NavbarItem>
       </NavbarContent>
-      <NavbarMenu className=" bg-transparent backdrop-blur-md " >
+      <NavbarMenu className="bg-black/90 pt-6 text-2xl backdrop-blur-md">
         <NavbarMenuItem><Link onClick={hideAndScrollCodif} className="w-full"  color="foreground">Codification</Link></NavbarMenuItem>
         <NavbarMenuItem><Link onClick={hideAndScrollCorrect} className="w-full"  color="foreground">Correction</Link></NavbarMenuItem>
       </NavbarMenu>

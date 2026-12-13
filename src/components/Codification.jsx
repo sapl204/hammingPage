@@ -1,7 +1,7 @@
 "use client"
 import { multiply } from "mathjs";
 import { useRef, useCallback } from "react";
-import { Button, Tooltip, useDisclosure } from "@nextui-org/react";
+import { Button, Tooltip, useDisclosure } from "@heroui/react";
 import InputsGroup from "./InputsGroup";
 import CodificationExp from "./CodificationExp";
 import MagicButton from "./MagicButton"; 
@@ -53,20 +53,19 @@ export default function Codification(){
      \\end{array} \\right)$$`
   return(
      <>
-        <section id="codification" className="h-fit flex justify-center flex-col items-center bg-gradient-to-l  from-black to-primary-50">
-          <h2 className="mt-10 font-bold text-xl mb-5"> Codificate your binary Code: </h2>
+        <section id="codification" className="flex h-fit min-h-[44rem] flex-col items-center justify-center border-t border-primary/60 bg-black bg-[radial-gradient(ellipse_at_top,rgba(0,111,238,0.16),transparent_60%)] px-4 pt-16">
+          <h2 className="mb-10 text-center text-3xl font-bold sm:text-5xl">Codificate your binary Code:</h2>
           <InputsGroup inputsQuantity={5} refer = {inputContainer}/>
           <MagicButton event={codificateHamming} content="Shoot!!"/>
-          <div ref={codificateResultContainer}>
-            <h3 className="text-xl sm:text-l"></h3>
-            <hr className="transition-all delay-200 w-0 m-auto bg-white"/>
+          <div ref={codificateResultContainer} className="mt-4 text-center">
+            <h3 className="mb-2 text-lg text-white/70 sm:text-2xl"></h3>
+            <hr className="m-auto w-0 border-primary transition-all delay-200"/>
           </div>
-          <p className="tracking-widest font-bold text-xl sm:text-l ">
-          </p>
-          <div className="flex justify-end w-full transition-all relative top-24 ">
-            <Tooltip showArrow = {true}content={<p className="font-bold">Click me to know what's happening</p>}>
-              <Button onPress={onOpen} className=" min-w-unit-10 bg-transparent mr-10 sm:mr-40 mb-10 border-solid border-2 border-white rounded-full font-bold pl-2 pr-2
-                hover:bg-white hover:text-content1 transition-all">?</Button>
+          <p className="mt-4 font-mono text-3xl tracking-[0.35em] sm:text-5xl"></p>
+          <div className="relative top-24 flex w-full justify-end transition-all">
+            <Tooltip showArrow content={<p className="font-bold">Click me to know what's happening</p>}>
+              <Button onPress={onOpen} aria-label="How codification works" variant="bordered" disableRipple
+              className="mb-10 mr-10 h-11 w-11 min-w-0 rounded-full border border-white/60 p-0 text-lg font-bold text-white hover:bg-white hover:text-black sm:mr-40">?</Button>
             </Tooltip>
           </div>
           <CodificationExp isOpen = {isOpen} onOpenChange={onOpenChange} content={content} title="Codification" />

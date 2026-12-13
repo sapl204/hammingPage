@@ -22,17 +22,19 @@ export default function Home() {
     
   return (
     <>
-      <header id="pageBanner"  className = " bg-content1 flex justify-center items-center h-screen sm:justify-around" >
-        <div className="leftSideHeader mr-0 sm:mr-20 w-50 ">
-            <h1 className="font-bold mb-30px text-start text-xl ">Hamming</h1>
-            <h1 className="font-bold text-xl text-end"> codes! </h1>
-          <div onMouseEnter={stretchLine} onMouseLeave={shrinkLine} ref={tSBtnContainer} className="flex justify-center items-center">
-            <hr className="absolute transition-all"/>
-           <button className="titleSectionBtn" onClick={()=> scrollTo(0, 600)}><FontAwesomeIcon icon={faArrowDown}/></button>
+      <header id="pageBanner" className="flex h-screen items-center justify-center gap-20 bg-black px-6 sm:justify-around">
+        <div className="leftSideHeader">
+          <h1 className="text-[clamp(4rem,11vw,9rem)] font-bold leading-[0.95] tracking-tight">
+            <span className="block text-start">Hamming</span>
+            <span className="block text-end">codes!</span>
+          </h1>
+          <div onMouseEnter={stretchLine} onMouseLeave={shrinkLine} ref={tSBtnContainer} className="relative mt-10 flex items-center justify-center">
+            <hr className="absolute bottom-0 w-0 border-primary transition-all"/>
+            <button aria-label="Go to codification" className="titleSectionBtn pb-4" onClick={()=> scrollTo(0, 600)}><FontAwesomeIcon icon={faArrowDown}/></button>
           </div>
         </div>
-        <Image className="hidden sm:flex" src="/binary-code-svgrepo-com.svg" width={300} height={300}/>
-     </header>
+        <Image className="hidden md:block" src="/binary-code-svgrepo-com.svg" alt="" width={300} height={300}/>
+      </header>
      <Codification/>
      <Correction/>
      <Footer/>

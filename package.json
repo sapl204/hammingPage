@@ -9,11 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/stix-two-text": "^5.3.1",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^6.5.1",
     "@fortawesome/free-regular-svg-icons": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/react-fontawesome": "^0.2.0",
-    "@nextui-org/react": "^2.2.10",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "@heroui/react": "~2.7",
     "better-react-mathjax": "^2.0.3",
     "eslint-config-next": "^16.5.1",
     "fortawesome": "^0.0.1-security",
@@ -21,8 +24,8 @@
     "mathjs": "^12.4.1",
     "next": "^16.5.1",
     "node": "^26.15.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-scripts": "^0.0.0",
     "uri-js": "^4.2.2"
   },
